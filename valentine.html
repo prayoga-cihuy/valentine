@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Valentine 💘</title>
+  <style>
+    :root{
+      --bg1:#0b0b12;
+      --bg2:#1a0f1f;
+      --card:#141422cc;
+      --txt:#f7f2ff;
+      --muted:#cbb8da;
+      --accent:#ff4d6d;
+      --accent2:#ffb3c1;
+      --ring: 0 0 0 3px rgba(255,77,109,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(255,77,109,.25), transparent 60%),
+        radial-gradient(900px 700px at 80% 30%, rgba(255,179,193,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+      opacity:.9;
+    }
+    .heart{
+      position:absolute;
+      width:18px; height:18px;
+      background: var(--accent);
+      transform: rotate(45deg);
+      opacity:.35;
+      filter: blur(.1px);
+      animation: floatUp linear infinite;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:18px;height:18px;
+      background: var(--accent);
+      border-radius:50%;
+    }
+    .heart:before{left:-9px; top:0}
+    .heart:after{left:0; top:-9px}
+
+    @keyframes floatUp{
+      from{ transform:translateY(110vh) rotate(45deg) scale(var(--s)); }
+      to{ transform:translateY(-20vh) rotate(45deg) scale(var(--s)); }
+    }
+
+    header{
+      position:relative;
+      z-index:1;
+      padding:48px 20px 20px;
+      text-align:center;
+      max-width:980px;
+      margin:0 auto;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      backdrop-filter: blur(10px);
+    }
+    .badge b{color:var(--txt)}
+    h1{
+      margin:18px 0 10px;
+      font-size:clamp(34px, 5vw, 56px);
+      letter-spacing:-0.02em;
+      line-height:1.05;
+    }
+    .subtitle{
+      margin:0 auto 22px;
+      max-width:680px;
+      color:var(--muted);
+      font-size:clamp(14px, 2.1vw, 18px);
+      line-height:1.6;
+    }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      max-width:980px;
+      margin:0 auto;
+      padding:0 20px 70px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+    }
+    @media (max-width: 860px){
+      .wrap{grid-template-columns:1fr; padding-bottom:90px}
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      border-radius:18px;
+      padding:18px;
+      backdrop-filter: blur(12px);
+    }
+    .card h2{
+      margin:0 0 12px;
+      font-size:18px;
+      letter-spacing:-.01em;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .mini{
+      padding:14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .mini p{margin:6px 0 0; color:var(--muted); line-height:1.55}
+    .emoji{font-size:22px}
+
+    label{
+      display:block;
+      color:var(--muted);
+      font-size:13px;
+      margin:10px 0 6px;
+    }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,18,.55);
+      color:var(--txt);
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical}
+    input:focus, textarea:focus{ box-shadow: var(--ring); border-color: rgba(255,77,109,.55); }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:600;
+      cursor:pointer;
+      transition: transform .07s ease, opacity .2s ease;
+    }
+    button:active{transform: translateY(1px)}
+    .primary{
+      background: linear-gradient(90deg, var(--accent), #ff2e63);
+      color:white;
+    }
+    .ghost{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--txt);
+    }
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:10px;
+      line-height:1.5;
+    }
+
+    .preview{
+      padding:14px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      white-space:pre-wrap;
+      line-height:1.6;
+      min-height:120px;
+    }
+    footer{
+      position:relative;
+      z-index:1;
+      text-align:center;
+      padding:22px 16px 40px;
+      color:rgba(255,255,255,.55);
+      font-size:12px;
+    }
+    .spark{
+      display:inline-block;
+      animation:pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:1}
+      50%{transform:scale(1.15); opacity:.85}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <header>
+    <div class="badge">💌 <b>Valentine</b> • buat pesan dalam 10 detik</div>
+    <h1>Happy Valentine <span class="spark">💘</span></h1>
+    <p class="subtitle">
+      Tulis pesan singkat, pilih “mood”, lalu klik buat. Kamu bisa copy hasilnya dan kirim ke orang spesialmu.
+    </p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Ide Valentine cepat</h2>
+      <div class="grid">
+        <div class="mini">
+          <div class="emoji">🌹</div>
+          <b>Romantis</b>
+          <p>“Kamu itu rumah. Di mana pun aku pergi, aku selalu ingin pulang ke kamu.”</p>
+        </div>
+        <div class="mini">
+          <div class="emoji">😄</div>
+          <b>Lucu</b>
+          <p>“Kamu suka merasuki pikiran ya? Soalnya aku kepikiran terus.”</p>
+        </div>
+        <div class="mini">
+          <div class="emoji">✨</div>
+          <b>Manis</b>
+          <p>“Terima kasih udah jadi alasan senyumku selama ini.”</p>
+        </div>
+        <div class="mini">
+          <div class="emoji">🤍</div>
+          <b>Sederhana</b>
+          <p>“Aku rindu. Itu aja dulu—tapi serius.”</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Buat pesan untuk dia</h2>
+
+      <label for="to">Untuk (nama panggilan)</label>
+      <input id="to" placeholder="tulis nama panggilanmu yaa" />
+
+      <label for="mood">Mood</label>
+      <input id="mood" list="moods" placeholder="romantis / lucu / manis / sederhana" />
+      <datalist id="moods">
+        <option value="romantis"></option>
+        <option value="lucu"></option>
+        <option value="manis"></option>
+        <option value="sederhana"></option>
+      </datalist>
+
+      <label for="note">Catatan kecil (opsional)</label>
+      <textarea id="note" placeholder="misal: makasih udah nemenin aku belakangan ini..."></textarea>
+
+      <div class="actions">
+        <button class="primary" id="btnGenerate">Buat Pesan 💝</button>
+        <button class="ghost" id="btnCopy">Copy</button>
+        <button class="ghost" id="btnClear">Reset</button>
+      </div>
+
+      <p class="tiny">Preview:</p>
+      <div class="preview" id="preview">Klik “Buat Pesan 💝” untuk melihat hasilnya…</div>
+
+      <p class="tiny">Tips: ganti nama & mood biar terasa lebih personal.</p>
+    </aside>
+  </main>
+
+  <footer>
+    Dibuat oleh Dian dengan rindunya. <span class="spark">✨</span>
+  </footer>
+
+  <script>
+    // Create floating hearts
+    const hearts = document.getElementById("hearts");
+    const HEARTS_COUNT = 22;
+
+    for (let i = 0; i < HEARTS_COUNT; i++) {
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const delay = Math.random() * 6;
+      const dur = 6 + Math.random() * 9;
+      const scale = 0.7 + Math.random() * 1.6;
+      h.style.left = left + "vw";
+      h.style.animationDelay = delay + "s";
+      h.style.animationDuration = dur + "s";
+      h.style.setProperty("--s", scale.toFixed(2));
+      h.style.opacity = (0.18 + Math.random() * 0.28).toFixed(2);
+      hearts.appendChild(h);
+    }
+
+    // Message generator
+    const templates = {
+      romantis: [
+        (to, note) => `Hai ${to} 💗\n\nmakasih banget sudah pernah ada dan mau menemaniku.\n${note ? "\n" + note + "\n" : "\n"}Happy Valentine, ya. Aku sayang kamu. 🌹`,
+        (to, note) => `Untuk ${to} 💘\n\nKalau ada yang bisa kusebut tempat pulang, itu pasti ya kamu🤗🤗.\n${note ? "\n" + note + "\n" : "\n"}Selamat Valentine.`
+      ],
+      lucu: [
+        (to, note) => `Eh ${to} 😄\n\nKamu capek nggak? Soalnya dari tahun kemarin mondar mandir di pikiranku.\n${note ? "\n" + note + "\n" : "\n"}Happy Valentine! 💝`,
+        (to, note) => `${to} 🤭\n\nKamu nggak butuh coklat kan? kan udah manis🤣🤣.\n${note ? "\n" + note + "\n" : "\n"}kapan Kapan aku ajak jalan jalan lagi okeyy`
+      ],
+      manis: [
+        (to, note) => `Halo ${to} ✨\n\nhaii, aku masih rindu kamu.\n${note ? "\n" + note + "\n" : "\n"}Happy Valentine 🤍`,
+        (to, note) => `Dear ${to} 💌\n\nhaii juga, makasih juga sudah mau menemaniku selama ini, Aku juga rindu kamu.\n${note ? "\n" + note + "\n" : "\n"}Toss Jauhh!`
+      ],
+      sederhana: [
+        (to, note) => `${to} 🤍\n\nI Miss You.\n${note ? "\n" + note + "\n" : "\n"}Happy Valentine.`,
+        (to, note) => `Hai ${to}\n\nAku rindu, Sangatttt rindu.\n${note ? "\n" + note + "\n" : "\n"}😩😩`
+      ]
+    };
+
+    const $to = document.getElementById("to");
+    const $mood = document.getElementById("mood");
+    const $note = document.getElementById("note");
+    const $preview = document.getElementById("preview");
+
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+    document.getElementById("btnGenerate").addEventListener("click", () => {
+      const to = ($to.value || "Kamu").trim();
+      const mood = ($mood.value || "manis").trim().toLowerCase();
+      const note = ($note.value || "").trim();
+
+      const bucket = templates[mood] || templates["manis"];
+      const msg = pick(bucket)(to, note);
+      $preview.textContent = msg;
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const text = $preview.textContent.trim();
+      if (!text || text.includes("Klik “Buat Pesan")) return;
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("Pesan berhasil di-copy! 💘");
+      }catch(e){
+        alert("Gagal copy otomatis. Kamu bisa blok teks preview lalu copy manual.");
+      }
+    });
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+      $to.value = "";
+      $mood.value = "";
+      $note.value = "";
+      $preview.textContent = "Klik “Buat Pesan 💝” untuk melihat hasilnya…";
+    });
+  </script>
+</body>
+</html>
